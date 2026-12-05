@@ -1,0 +1,590 @@
+{
+  "AI_root": "D:\\SculptureAI",
+  "AI_python": "D:\\SculptureAI\\venv\\Scripts\\python.exe",
+  "model_files": [
+    {
+      "path": "D:\\SculptureAI\\models\\yolo26x-cls.pt",
+      "bytes": 59610168
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\yolo26x-depth.pt",
+      "bytes": 114629975
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\yolo26x-obb.pt",
+      "bytes": 126937426
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\yolo26x-pose.pt",
+      "bytes": 126242553
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\yolo26x-seg.pt",
+      "bytes": 142129861
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\yolo26x-sem-ade20k.pt",
+      "bytes": 80929945
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\yolo26x-sem.pt",
+      "bytes": 80789279
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\yolo26x.pt",
+      "bytes": 118667365
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dino-vitb16\\config.json",
+      "bytes": 454
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dino-vitb16\\preprocessor_config.json",
+      "bytes": 244
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dino-vitb16\\pytorch_model.bin",
+      "bytes": 343268597
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dinov3-vitl16-pretrain-lvd1689m\\.gitattributes",
+      "bytes": 1519
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dinov3-vitl16-pretrain-lvd1689m\\config.json",
+      "bytes": 745
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dinov3-vitl16-pretrain-lvd1689m\\LICENSE.md",
+      "bytes": 7503
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dinov3-vitl16-pretrain-lvd1689m\\model.safetensors",
+      "bytes": 1212559808
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dinov3-vitl16-pretrain-lvd1689m\\preprocessor_config.json",
+      "bytes": 585
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dinov3-vitl16-pretrain-lvd1689m\\README.md",
+      "bytes": 14520
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.gitattributes",
+      "bytes": 1839
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\CODE_OF_CONDUCT.md",
+      "bytes": 3536
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\CONTRIBUTING.md",
+      "bytes": 1447
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\LICENSE",
+      "bytes": 8204
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\README.md",
+      "bytes": 7708
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam3\\config.json",
+      "bytes": 25843
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam3\\README.md",
+      "bytes": 26038
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam3\\sam3.pt",
+      "bytes": 3450062241
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\TripoSR\\config.yaml",
+      "bytes": 987
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\TripoSR\\model.ckpt",
+      "bytes": 1677246742
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dino-vitb16\\.cache\\huggingface\\.gitignore",
+      "bytes": 1
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dino-vitb16\\.cache\\huggingface\\download\\config.json.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dino-vitb16\\.cache\\huggingface\\download\\preprocessor_config.json.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dino-vitb16\\.cache\\huggingface\\download\\pytorch_model.bin.metadata",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dinov3-vitl16-pretrain-lvd1689m\\.cache\\huggingface\\.gitignore",
+      "bytes": 1
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\dinov3-vitl16-pretrain-lvd1689m\\.cache\\huggingface\\download\\README.md.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\pipeline.yaml",
+      "bytes": 3548
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_decoder_gs.ckpt",
+      "bytes": 171476155
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_decoder_gs.yaml",
+      "bytes": 576
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_decoder_gs_4.ckpt",
+      "bytes": 170269801
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_decoder_gs_4.yaml",
+      "bytes": 575
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_decoder_mesh.ckpt",
+      "bytes": 363726862
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_decoder_mesh.pt",
+      "bytes": 363728714
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_decoder_mesh.yaml",
+      "bytes": 300
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_encoder.ckpt",
+      "bytes": 173263986
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_encoder.yaml",
+      "bytes": 268
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_generator.ckpt",
+      "bytes": 4906537684
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\slat_generator.yaml",
+      "bytes": 1986
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\ss_decoder.ckpt",
+      "bytes": 147609242
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\ss_decoder.yaml",
+      "bytes": 244
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\ss_encoder.ckpt",
+      "bytes": 119085402
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\ss_encoder.safetensors",
+      "bytes": 0
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\ss_encoder.yaml",
+      "bytes": 231
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\ss_generator.ckpt",
+      "bytes": 6690136964
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\checkpoints\\ss_generator.yaml",
+      "bytes": 5076
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\doc\\arch.png",
+      "bytes": 276423
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\doc\\arrow.png",
+      "bytes": 10468
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\doc\\intro.png",
+      "bytes": 782621
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\doc\\kidsroom.png",
+      "bytes": 24154851
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\doc\\kidsroom_transparent.gif",
+      "bytes": 7769835
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\doc\\teddy-3d.gif",
+      "bytes": 28323562
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\doc\\teddy.png",
+      "bytes": 243400
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\.gitignore",
+      "bytes": 1
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\.gitattributes.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\CODE_OF_CONDUCT.md.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\CONTRIBUTING.md.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\LICENSE.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\README.md.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\3EpuLIl7tAzwcK-qoc1s2_dRWt8=.225f40479e4cff4f39d6fa14c55be3abad1475bf55b61af3bec1e19ed2f6c146.incomplete",
+      "bytes": 3145728000
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\5woiIIiiT_G3nwEpb_XMbK0_TOw=.91529bde8e7daa12d09618a66c319e3a5a6398db6b23b958cedcb1c3f28faabb.incomplete",
+      "bytes": 3649044480
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\pipeline.yaml.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_decoder_gs.ckpt.metadata",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_decoder_gs.yaml.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_decoder_gs_4.ckpt.metadata",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_decoder_gs_4.yaml.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_decoder_mesh.ckpt.metadata",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_decoder_mesh.pt.metadata",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_decoder_mesh.yaml.metadata",
+      "bytes": 103
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_encoder.ckpt.metadata",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_encoder.yaml.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_generator.ckpt.lock",
+      "bytes": 0
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\slat_generator.yaml.metadata",
+      "bytes": 103
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\ss_decoder.ckpt.metadata",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\ss_decoder.yaml.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\ss_encoder.ckpt.metadata",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\ss_encoder.safetensors.metadata",
+      "bytes": 103
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\ss_encoder.yaml.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam-3d-objects\\.cache\\huggingface\\download\\checkpoints\\ss_generator.ckpt.lock",
+      "bytes": 0
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam3\\.cache\\huggingface\\.gitignore",
+      "bytes": 1
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\sam3\\.cache\\huggingface\\download\\README.md.metadata",
+      "bytes": 103
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\TripoSR\\.cache\\huggingface\\.gitignore",
+      "bytes": 1
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\TripoSR\\.cache\\huggingface\\download\\config.yaml.metadata",
+      "bytes": 104
+    },
+    {
+      "path": "D:\\SculptureAI\\models\\TripoSR\\.cache\\huggingface\\download\\model.ckpt.metadata",
+      "bytes": 127
+    }
+  ],
+  "ollama_models": [
+    {
+      "name": "sculpture-agent-f:latest",
+      "model": "sculpture-agent-f:latest",
+      "modified_at": "2026-12-03T19:41:37.0693921Z",
+      "size": 1929912109,
+      "digest": "92b45aef8bcbe43bdb526a1d1858715f762f3b9deab0440dc9862e5a73b0526c",
+      "details": {
+        "parent_model": "qwen2.5:3b",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    {
+      "name": "sculpture-agent-e:latest",
+      "model": "sculpture-agent-e:latest",
+      "modified_at": "2026-12-03T19:41:36.7996803Z",
+      "size": 1929912116,
+      "digest": "be56de34f71baf917d623e666d65457daa42250327ce5af60a0f8a47e784f21f",
+      "details": {
+        "parent_model": "qwen2.5:3b",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    {
+      "name": "sculpture-agent-d:latest",
+      "model": "sculpture-agent-d:latest",
+      "modified_at": "2026-12-03T19:41:36.5507827Z",
+      "size": 1929912115,
+      "digest": "288c7250f31f85ce5a3dd1a3bb1d2cefe38e616ca1441cf22ee19e096af9b583",
+      "details": {
+        "parent_model": "qwen2.5:3b",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    {
+      "name": "sculpture-agent-c:latest",
+      "model": "sculpture-agent-c:latest",
+      "modified_at": "2026-12-03T19:41:36.2892845Z",
+      "size": 1929912113,
+      "digest": "f26fa8046a4e4de7c047baeb18715d8afb2555a5cf44b66f7183aab202e1600b",
+      "details": {
+        "parent_model": "qwen2.5:3b",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    {
+      "name": "sculpture-agent-b:latest",
+      "model": "sculpture-agent-b:latest",
+      "modified_at": "2026-12-03T19:41:36.0193179Z",
+      "size": 1929912116,
+      "digest": "0c4bc726bffd7dfb3959223ce766d57f8b9b802a83b92a43dc9ff142a2a83262",
+      "details": {
+        "parent_model": "qwen2.5:3b",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    {
+      "name": "sculpture-agent-a:latest",
+      "model": "sculpture-agent-a:latest",
+      "modified_at": "2026-12-03T19:41:35.7704813Z",
+      "size": 1929912114,
+      "digest": "e507562cae0d0d8e5d714b398b426aca8386a24117c3aacc4b0c9cff890d6556",
+      "details": {
+        "parent_model": "qwen2.5:3b",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    {
+      "name": "qwen2.5vl:3b",
+      "model": "qwen2.5vl:3b",
+      "modified_at": "2026-11-24T11:57:03.6836341Z",
+      "size": 3200627168,
+      "digest": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen25vl",
+        "families": [
+          "qwen25vl"
+        ],
+        "parameter_size": "3.8B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 128000,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "vision"
+      ]
+    },
+    {
+      "name": "qwen3-vl:2b",
+      "model": "qwen3-vl:2b",
+      "modified_at": "2026-11-24T11:49:04.9203896Z",
+      "size": 1889519687,
+      "digest": "0635d9d857d497aeadba3d7d27485746c50554446f9f6ec01ef39788221adbe8",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3vl",
+        "families": [
+          "qwen3vl"
+        ],
+        "parameter_size": "2.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    },
+    {
+      "name": "qwen2.5:3b",
+      "model": "qwen2.5:3b",
+      "modified_at": "2026-11-24T10:47:23.1315045Z",
+      "size": 1929912432,
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    }
+  ],
+  "blender_candidates": [
+    "D:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+    "D:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe"
+  ]
+}

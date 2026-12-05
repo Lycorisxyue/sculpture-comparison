@@ -1,0 +1,7 @@
+numpy==2.5.4
+Pillow==13.0.0
+torch==2.15.0
+transformers==4.57.6
+ultralytics==8.4.212
+opencv-python==5.0.0.93
+safetensors==0.8.0

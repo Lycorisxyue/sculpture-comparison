@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sculpture Comparison</title>
+<style>
+:root{--ink:#181817;--red:#bc352e;--line:#dedbd6;--paper:#f5f4f1;--muted:#615e57;font:15px 'Instrument Sans',Arial,sans-serif;color:var(--ink);background:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input,select{font:inherit}button,input,select,.button{padding:.65rem .8rem;border:1px solid var(--line);background:white;color:inherit}button,.button{cursor:pointer;text-decoration:none}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),.button:hover{border-color:var(--red);color:var(--red)}.primary{color:white;background:var(--red);border-color:var(--red)}.primary:hover:not(:disabled){color:white;background:#982a24}:focus-visible{outline:2px solid var(--red);outline-offset:2px}a{color:#932c27}
+nav{display:flex;gap:0;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4;background:#fff;padding:0 5vw}nav strong{flex:1}nav button{border-block:0;min-height:55px}nav button[aria-current=page]{box-shadow:inset 0 -3px var(--ink);background:var(--paper)}
+main{max-width:1550px;margin:auto;padding:2.4rem 5vw 3rem}h1,h2{font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase}h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.98;margin:0 0 .8rem;letter-spacing:.01em}h2{margin:0;font-size:1.55rem}p{line-height:1.5}.subtitle,.hint,small{color:var(--muted)}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-top:2rem}.panel{min-width:0}.panel header,.toolbar{display:flex;justify-content:space-between;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.65rem 0;border-bottom:1px solid var(--line)}form{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}input[type=search]{flex:1;min-width:130px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.6rem 0}.card{text-align:left;padding:.4rem;min-width:0}.card img{width:100%;height:105px;object-fit:contain;background:var(--paper);display:block}.card strong{font-size:.82rem;display:block;margin-top:.4rem;overflow-wrap:anywhere}.card small{font-size:.72rem}.detail{border-top:1px solid var(--line);margin-top:1rem;padding-top:.8rem}.detail figure{margin:.5rem 0;display:grid;place-items:center;background:var(--paper)}.detail img{display:block;max-width:100%;max-height:380px;cursor:crosshair}.thumb{max-height:120px!important;background:repeating-conic-gradient(#e1ded8 0 25%,white 0 50%) 0/12px 12px}.notice{color:var(--red);min-height:1.2rem}
+.board{position:relative;aspect-ratio:4/5;overflow:hidden;background:#fff;border:1px solid var(--line);background-image:radial-gradient(#d9d5cf 1px,transparent 1px);background-size:18px 18px}.board .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none}.piece{position:absolute;display:block;padding:0;border:1px solid transparent;background:none;transform:translate(-50%,-50%) rotate(var(--angle)) scaleX(var(--flip));touch-action:none;cursor:grab}.piece[aria-pressed=true]{border-color:var(--red)}.piece img{width:100%;display:block;pointer-events:none}.board.active{outline:2px solid var(--red)}.controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.6rem 0}.controls label{font-size:.84rem}.controls input{padding:0;width:76px;accent-color:var(--red)}.stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:1.5rem;margin-top:1.5rem}#model{min-height:450px;background:var(--paper);border:1px solid var(--line);position:relative}#model canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none}#parts{padding-left:1.2rem}#parts li{margin-bottom:.7rem}
+@media(max-width:760px){nav{padding:0 .5rem}nav strong{display:none}nav button{flex:1;padding:.5rem}main{padding:1.4rem 4vw}.columns,.stage{grid-template-columns:1fr;gap:1.3rem}#model{min-height:340px}}
+
+.live-view{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.viewport{min-height:450px;background:var(--paper);border:1px solid var(--line);position:relative}
+.viewport canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+.match-library{display:flex;gap:.5rem;flex-wrap:wrap;min-height:2.5rem;padding:.6rem 0}
+.match-library a{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);padding:.35rem;color:var(--ink);font-size:.78rem;text-decoration:none}
+.match-library img{width:36px;height:44px;object-fit:contain;background:var(--paper)}
+@media(max-width:760px){.viewport{min-height:320px}}
+</style>
+<link rel="stylesheet" href="/exhibition.css">
+<link rel="stylesheet" href="/assembly.css">
+<link rel="stylesheet" href="/museum.css">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/garden.css">
+<link rel="stylesheet" href="/visual-system.css">
+<link rel="stylesheet" href="/folders.css">
+<link rel="stylesheet" href="/garden-surf.css"><link rel="stylesheet" href="/workshop-merge.css"><link rel="stylesheet" href="/reference-type.css">
+<script type="importmap">{"imports":{"three":"/vendor/package/build/three.module.js","three/addons/":"/vendor/package/examples/jsm/"}}</script>
+<div id="waves-background" aria-hidden="true"></div>
+<header id="project-cover" aria-label="Sculpture Comparison introduction">
+ <div class="cinema-frame" aria-hidden="true"></div>
+ <div class="cinema-top"><a href="#workspace-start" class="cinema-mark" aria-label="Enter Sculpture Comparison">SC<span>●</span></a><span>AN OPEN ATLAS / IMAGES → FRAGMENTS → SPACE</span><a href="#workspace-start">ENTER THE ARCHIVE ↗</a></div>
+ <div class="cover-heading"><h1><span>Sculpture</span> <span>Comparison</span></h1></div>
+ <div id="home-garden" aria-label="A garden of encounters"></div>
+ <div class="cinema-bottom"><span>FIGURES / FRAGMENTS / ENCOUNTERS</span><a href="#workspace-start">Follow a figure. Collect a fragment.<br>Build a shared space. <b>↓</b></a><button id="cinema-motion" aria-pressed="false">Pause motion</button></div>
+</header>
+<nav id="workspace-start" aria-label="Workspace"><strong>Sculpture Comparison</strong><button data-page="garden">Garden</button><button data-page="database">Database</button><button data-page="collage">Collage workshop</button><button data-page="works">Collection</button><button data-page="assembly">3D assembly</button><div id="glass-folder-nav"></div></nav>
+<main>
+<section id="garden" hidden aria-labelledby="garden-title">
+ <header class="garden-heading"><div><span class="garden-kicker">An atlas of figures, fragments and encounters</span><h1 id="garden-title">A garden <br>of encounters<span>✳</span></h1><p>Wander through 50 museum images. Find a figure, collect a question, and carry a fragment into your own sculpture.</p></div><div class="garden-actions"><button id="garden-map-button">Surf · 50 works</button><button id="garden-inventory-button">Field notes <span id="garden-collected">0</span></button><button id="garden-about-button">About this journey</button><button data-jump="database">Open database</button></div></header>
+ <p id="garden-status" role="status"></p>
+ <div id="garden-world-map" aria-label="Map of fifty Buddhist and Western image worlds"></div>
+ <section id="garden-scene" hidden>
+  <div class="garden-scene-bar"><button id="garden-back">← Back to the map</button><span id="garden-scene-number"></span><button id="garden-next">Next image →</button></div>
+  <h2 id="garden-scene-title"></h2><p id="garden-scene-credit" class="hint"></p>
+  <div class="garden-scene-layout"><div class="garden-image-surround"><figure id="garden-artwork"><img id="garden-image" alt="" tabindex="0" role="button" aria-label="Enter this image in first person"><div id="garden-hotspots"></div></figure><p>Click a glowing marker to discover a figure. Click the image to step inside.</p><button id="garden-enter" class="primary">Enter image · first person / VR</button></div><aside id="garden-encounter" class="garden-encounter"><h3>Follow a point of light</h3><p>Each encounter opens keywords, museum sources and related 2D / 3D materials.</p></aside></div>
+  <div id="garden-figure-list" class="garden-figure-list" aria-label="Discoverable image regions"></div>
+ </section>
+ <dialog id="garden-notes"><button id="garden-notes-close">Close field notes ×</button><h2>Your field notes</h2><p>Names, sources and questions gathered along the way. Uncertain attributions remain marked.</p><div id="garden-notes-list"></div></dialog>
+ <dialog id="garden-about"><button id="garden-about-close">Close ×</button><h2>A journey through images</h2><p>Explore 18 multi-figure works from the Cleveland Museum of Art's open-access collection. Original identities and interpretation notes remain attached to every discovery.</p><p>The map, encounter and collecting structure is inspired by Chia Amisola's <a href="https://there-are-no-gardens-mirror.netlify.app/" target="_blank" rel="noopener">There Are No Gardens on the Internet</a>. This project uses its own museum imagery and interface.</p><p>Panorama mode surrounds you with an AI-generated 360° artistic extension and original-image figure layers. It is not a surveyed historical room. Compatible headsets can enter through WebXR.</p><p>Some attendants cannot be individually identified from the museum record. Their material links are thematic and do not assert a named identity.</p></dialog>
+ <dialog id="garden-immersive" aria-label="First-person image stage"><div id="garden-immersive-view"></div><div class="garden-immersive-hud"><div><span>Original figures / AI-expanded 360° world</span><h2 id="garden-immersive-title"></h2><p>Drag to look · wheel to move · right-drag or Shift + wheel to strafe</p></div><button id="garden-exit-immersive">Exit image ×</button></div><div class="garden-walk-pad" aria-label="First-person movement"><button data-garden-walk="forward" aria-label="Walk forward">↑</button><button data-garden-walk="left" aria-label="Walk left">←</button><button data-garden-walk="back" aria-label="Walk backward">↓</button><button data-garden-walk="right" aria-label="Walk right">→</button></div><div id="garden-xr-control"></div><aside id="garden-immersive-card"></aside><p id="garden-immersive-status" role="status"></p></dialog>
+</section>
+<section id="database" hidden>
+<div class="archive-intro">
+  <h2>Database</h2>
+  <div><p>Explore Buddhist sculpture and Western deities, then bring fragments together in a shared 3D exhibition.</p>
+  <a class="button primary" href="#catalogues">Explore collections ↓</a>
+  <button data-jump="assembly">Open 3D assembly</button><a class="button" href="#catalogue-statistics">Collection statistics ↓</a></div>
+</div>
+<div class="columns" id="catalogues"></div><section id="catalogue-statistics" aria-labelledby="statistics-title"><header><span class="eyebrow">THE COLLECTION / IN NUMBERS</span><h2 id="statistics-title">Collection × Classification</h2><p>Explore the catalogue through its materials, sources and figures.</p></header><div id="statistics-tabs" role="tablist" aria-label="Catalogue statistics"></div><p id="statistics-note" class="hint"></p><div class="statistics-controls"><label>Bar chart<select id="bar-dimension"></select></label><label>Pie chart<select id="pie-dimension"></select></label></div><div class="statistics-pair"><article><h3 id="bar-title"></h3><div id="catalogue-bars"></div><div id="bar-legend"></div></article><article><h3 id="pie-title"></h3><div id="catalogue-pie"></div><div id="pie-legend"></div></article></div><p id="chart-selection" role="status">Choose a bar, slice or legend entry to inspect its count.</p></section></section>
+<section id="collage" hidden>
+<h1>Collage workshop</h1>
+<p class="subtitle">Choose either collection as the left input. A pixel cutout from the other collection follows the composition on the right.</p>
+<div class="toolbar"><button class="primary" id="upload">Add PNG</button><input id="upload-file" type="file" accept="image/png" hidden><button data-jump="database">Choose a museum photo</button><button id="undo">Undo</button><button id="clear">Clear boards</button><button data-jump="works">Collection below</button><a class="button" href="#reconstruction">Three-view reconstruction ↓</a></div>
+<p class="hint" id="fragment-help">Select a fragment on either board. Thickness changes only that part; inspect the result in Live 3D preview.</p><p id="pair-status" class="notice" role="status"></p>
+<div class="columns" id="boards"></div>
+<section class="live-view"><h2>Live 3D preview</h2><div class="controls"><label>Preview board<select id="preview-board"><option value="western">Western board</option><option value="buddhist">Buddhist board</option></select></label><label><input type="checkbox" id="ai-presegment"> SAM 3 foreground before 3D</label><input id="ai-segment-prompt" value="statue" aria-label="SAM 3 foreground for reconstruction" placeholder="Describe foreground"><button id="ai-reconstruct-board" class="primary">TripoSR · 2D → textured 3D</button><span class="hint">SAM 3D weights available; inference needs a Linux GPU host with 32 GB+ VRAM.</span><button id="preview-thickness">View selected part thickness</button></div><div class="stage">
+<div class="viewport" id="live-model" aria-label="Live selected board in three dimensions"></div>
+<aside><p id="live-status" role="status">Add a fragment from either collection to find its counterpart.</p><p class="hint">Available models are estimated reconstructions textured with museum photographs, not museum scans. Image cutouts have solid sides. Select a board part and change its Thickness; drag here to inspect the side.</p>
+<div class="controls" id="western-model-picker" hidden>
+<label for="western-model-select">Textured model</label>
+<select id="western-model-select"></select><button id="western-model-add">Add to Western board</button>
+</div>
+<div class="controls"><button id="live-reset">Reset view</button><button id="download-workshop-glb">Download composition GLB</button><button class="primary" id="save-assembly" disabled>Add exhibit</button></div>
+</aside></div></section>
+<section id="reconstruction" class="reconstruction" aria-labelledby="reconstruction-title">
+<h2 id="reconstruction-title">Three-view reconstruction</h2>
+<p>Upload three transparent PNGs of the same object on square canvases. Use the same scale and centre in every view. Keep the front of the object on the left in the right view and at the bottom in the top view.</p>
+<div class="projection-inputs">
+<label>Front<input type="file" accept="image/png" id="view-front"><img alt="Front silhouette" hidden></label>
+<label>Right<input type="file" accept="image/png" id="view-right"><img alt="Right silhouette" hidden></label>
+<label>Top<input type="file" accept="image/png" id="view-top"><img alt="Top silhouette" hidden></label>
+</div>
+<div class="controls"><button id="view-sample">Load example views</button><button class="primary" id="view-build" disabled>Reconstruct volume</button></div>
+<p id="view-status" role="status"></p>
+<div class="stage" id="view-result" hidden>
+<div class="viewport" id="view-model" aria-label="Three-view reconstruction viewer"></div>
+<aside><p>Drag to orbit. Scroll inside the viewer to zoom.</p><div class="controls"><button id="view-reset">Reset view</button><button class="primary" id="view-save" data-jump="assembly" data-saved>Open exhibition</button></div><p id="view-save-status" role="status"></p></aside>
+</div>
+</section>
+</section>
+<section id="works" hidden aria-labelledby="works-title">
+ <div class="work-layout">
+  <details class="collection-save studio-panel"><summary>Add a sculpture</summary>
+   <form id="work-form" class="stack-form">
+    <label>English title<input id="work-title" maxlength="120" required placeholder="Give the composition a title"></label>
+    <label>Concept &amp; source notes<textarea id="work-notes" rows="4" maxlength="3000" placeholder="What does this composition explore? Where do its fragments come from?"></textarea></label>
+    <label>Geometry method<select id="work-method"><option value="user-authored">User-authored model</option><option value="photo-relief">Photo-based relief / 2.5D</option><option value="reconstructed-volume">Estimated 3D reconstruction</option><option value="mixed">Mixed methods</option><option value="ai-reconstruction">AI full 3D · estimated</option></select></label>
+    <label>2D preview · PNG<input id="work-png" type="file" accept="image/png"></label>
+    <label>3D sculpture · GLB<input id="work-glb" type="file" accept=".glb,model/gltf-binary"></label>
+    <button class="primary" type="submit">Save to my collection</button>
+   </form>
+   <p id="work-status" class="notice" role="status"></p>
+   <button id="import-browser-works">Import saved browser assemblies</button>
+   <p class="hint">New works are saved in this project's local work library. Export important models and source records for your submission.</p>
+  </details>
+  <div class="collection-content"><div class="toolbar"><h2 id="works-title">Collection</h2><span id="work-count" role="status"></span><button id="refresh-works">Refresh</button></div><div id="work-list" class="work-grid"></div>
+   <dialog id="work-detail" class="studio-panel" aria-labelledby="work-detail-title" hidden><h2 id="work-detail-title"></h2><div id="work-viewer" class="studio-viewport" aria-label="Saved sculpture preview"></div><p id="work-detail-notes"></p><p id="work-detail-method" class="hint"></p><div id="work-links" class="controls"></div><div id="work-sources"></div><details><summary>Edit title, concept and sources</summary><label>English title<input id="review-title" maxlength="120"></label><label>Concept &amp; notes<textarea id="review-notes" rows="4" maxlength="3000"></textarea></label><label>Geometry method<select id="review-method"><option value="user-authored">User-authored model</option><option value="photo-relief">Photo-based relief / 2.5D</option><option value="reconstructed-volume">Estimated 3D reconstruction</option><option value="mixed">Mixed methods</option><option value="ai-reconstruction">AI full 3D · estimated</option><option value="agent-composition">Agent composition of existing fragments</option></select></label><h3>Fragment sources</h3><div id="review-sources"></div><button id="review-source-add">Add a source</button></details><label><input id="work-reviewed" type="checkbox"> I have checked the title, sources and geometry label.</label><button id="save-work-review">Save review</button></dialog>
+  </div>
+ </div>
+</section>
+<section id="assembly" hidden aria-label="Museum exhibition">
+<div class="viewport" id="saved-model" aria-label="Interactive museum"></div>
+<div class="museum-hud">
+  <div><h2 id="saved-title">3D assembly</h2><p id="saved-status" role="status"></p>
+  <label>Museum room <select id="museum-room">
+    <option value="white_study" selected>White room · walkable 3D</option>
+    <option value="sculpture_exhibition">Sculpture Exhibition</option>
+    <option value="museum_of_ethnography">Museum of Ethnography</option>
+  </select></label><p id="museum-room-status" role="status"></p></div>
+  <div class="controls"><button id="museum-overview">Overview</button><button id="saved-reset">Reset viewpoint</button>
+  <button id="museum-fullscreen">Fullscreen</button><button data-jump="collage">Back to workshop</button><button data-jump="garden">Back to garden</button></div>
+</div>
+<div class="museum-tools">
+<details class="museum-tracking">
+  <summary>Face tracking</summary>
+  <div class="hand-feed" id="hand-feed" hidden>
+    <video id="hand-video" muted playsinline></video><canvas id="hand-landmarks" aria-hidden="true"></canvas>
+  </div>
+  <div class="controls"><button id="hand-camera">Start camera</button><button id="hand-stop" disabled>Stop</button></div>
+  <label class="hand-file">Use a local tracking video<input type="file" id="hand-file" accept="video/*"></label>
+  <label><input type="checkbox" id="head-look" checked> Turn view with head</label>
+  <button id="head-calibrate">Centre head tracking</button>
+  <p id="hand-status" role="status">Tracking is off.</p>
+  <p>Face tracking turns the viewpoint. Use the mouse to edit objects.</p>
+</details>
+<details>
+  <summary>Edit selected exhibit</summary>
+  <label>X · left/right<input id="exhibit-x" type="number" step=".1" min="-15" max="15"></label>
+  <label>Y · height<input id="exhibit-y" type="number" step=".1" min="-5" max="10"></label>
+  <label>Z · front/back<input id="exhibit-z" type="number" step=".1" min="-15" max="15"></label>
+  <label>Overall size<input id="exhibit-size" type="number" step=".1" min=".1" max="8"></label>
+  <label>Depth multiplier<input id="exhibit-depth" type="number" step=".1" min=".05" max="8"></label>
+  <div class="controls"><button id="exhibit-apply">Apply edits</button><button id="exhibit-save-edited">Save edited copy</button><button id="exhibit-remove">Remove from room</button><button id="exhibit-restore">Restore removed exhibits</button></div>
+  <p id="exhibit-edit-status" role="status">Removal is reversible. Source files remain in the library.</p>
+</details>
+<details class="component-exchange" open>
+ <summary>Exchange sculpture components</summary>
+ <p>Borrow, replace or swap individual components between sculptures. Review the topic and keep the source record.</p>
+ <label>Discussion topic<input id="exchange-topic" value="How can these figures negotiate care and protection?" maxlength="400"></label>
+ <label>Sculpture A<select id="exchange-sculpture-a"></select></label><label>Component A<select id="exchange-part-a"></select></label>
+ <label>Sculpture B<select id="exchange-sculpture-b"></select></label><label>Component B<select id="exchange-part-b"></select></label>
+ <label>Operation<select id="exchange-mode"><option value="swap">Swap A ↔ B</option><option value="borrow">Borrow a copy of A into B</option><option value="replace">Replace B with a copy of A</option></select></label>
+ <label><input type="checkbox" id="exchange-fit" checked> Fit each component to the recipient slot</label>
+ <label>Reason / negotiation note<textarea id="exchange-reason" rows="2" maxlength="1000" placeholder="Why should these components be exchanged?"></textarea></label>
+ <div class="controls"><button id="exchange-apply">Apply component operation</button><button id="exchange-undo" disabled>Undo component operation</button></div>
+ <div class="controls"><button id="exchange-export-room">Export changed room GLB</button><button id="exchange-export-log">Export exchange record</button></div>
+ <p id="exchange-status" role="status">A component must already exist as a separate mesh or authored group. An unsplit model cannot exchange an anatomical part.</p><div id="exchange-log"></div>
+</details>
+<details>
+  <summary>Export & particles</summary>
+  <label><input type="checkbox" id="assembly-particles" checked> Particle trails</label>
+  <label>Intensity <input type="range" id="assembly-intensity" min=".2" max="1.6" step=".1" value="1"></label>
+  <div class="controls"><a class="button" id="saved-download" download hidden>Download GLB</a>
+  <button id="blender-stage-button" disabled>Build in Blender via MCP</button>
+  <a class="button" id="blender-stage-download" download="Museum_Assembly.blend" hidden>Download Blender project</a></div>
+  <p id="blender-stage-status" role="status"></p>
+</details>
+</div>
+<footer class="museum-footer">
+  <div id="assembly-list" aria-label="Exhibits"></div>
+  <div class="museum-help"><span>Drag to look · wheel to walk · right-drag / Shift + wheel to strafe</span><a id="museum-source" target="_blank" rel="noopener">HDR by Poly Haven · CC0 ↗</a></div>
+  <div class="museum-locomotion"><label>Interaction<select id="museum-interaction"><option value="walk">Walk / look</option><option value="arrange">Arrange exhibits</option></select></label><button data-museum-walk="forward">Walk forward ↑</button><button data-museum-walk="left">Left ←</button><button data-museum-walk="back">Back ↓</button><button data-museum-walk="right">Right →</button><span id="museum-position" role="status"></span></div>
+</footer>
+</section>
+</main>
+<link rel="stylesheet" href="/react-ui.css">
+<link rel="stylesheet" href="/glass-system.css"><link rel="stylesheet" href="/black-red.css">
+<script type="module" src="/app.js"></script>
+<script type="module" src="/folders.js"></script>
+</html>

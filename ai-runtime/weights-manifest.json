@@ -1,0 +1,242 @@
+[
+  {
+    "repo": "facebook/sam3",
+    "file": "README.md",
+    "bytes": 26038,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam3",
+    "file": "config.json",
+    "bytes": 25843,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "file": ".gitattributes",
+    "bytes": 1519,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "file": "README.md",
+    "bytes": 14520,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "file": "LICENSE.md",
+    "bytes": 7503,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "file": "config.json",
+    "bytes": 745,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "file": "preprocessor_config.json",
+    "bytes": 585,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": ".gitattributes",
+    "bytes": 1839,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "CODE_OF_CONDUCT.md",
+    "bytes": 3536,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "CONTRIBUTING.md",
+    "bytes": 1447,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "LICENSE",
+    "bytes": 8204,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "README.md",
+    "bytes": 7708,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/pipeline.yaml",
+    "bytes": 3548,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_decoder_gs.ckpt",
+    "bytes": 171476155,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_decoder_gs.yaml",
+    "bytes": 576,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_decoder_gs_4.ckpt",
+    "bytes": 170269801,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_decoder_gs_4.yaml",
+    "bytes": 575,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_decoder_mesh.ckpt",
+    "bytes": 363726862,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_decoder_mesh.pt",
+    "bytes": 363728714,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_decoder_mesh.yaml",
+    "bytes": 300,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_encoder.ckpt",
+    "bytes": 173263986,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_encoder.yaml",
+    "bytes": 268,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "file": "model.safetensors",
+    "bytes": 1212559808,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_generator.yaml",
+    "bytes": 1986,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/ss_decoder.ckpt",
+    "bytes": 147609242,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/ss_decoder.yaml",
+    "bytes": 244,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/ss_encoder.ckpt",
+    "bytes": 119085402,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/ss_encoder.safetensors",
+    "bytes": 0,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/ss_encoder.yaml",
+    "bytes": 231,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam3",
+    "file": "sam3.pt",
+    "bytes": 3450062241,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/ss_generator.yaml",
+    "bytes": 5076,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "doc/arch.png",
+    "bytes": 276423,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "doc/arrow.png",
+    "bytes": 10468,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "doc/intro.png",
+    "bytes": 782621,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "doc/kidsroom.png",
+    "bytes": 24154851,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "doc/kidsroom_transparent.gif",
+    "bytes": 7769835,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "doc/teddy-3d.gif",
+    "bytes": 28323562,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "doc/teddy.png",
+    "bytes": 243400,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/slat_generator.ckpt",
+    "bytes": 4906537684,
+    "status": "verified"
+  },
+  {
+    "repo": "facebook/sam-3d-objects",
+    "file": "checkpoints/ss_generator.ckpt",
+    "bytes": 6690136964,
+    "status": "verified"
+  }
+]

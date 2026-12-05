@@ -1,0 +1,85 @@
+/* Compact left-hand folders and a shared archive typography scale. */
+:root{--title:clamp(2.5rem,4vw,4rem);--section:clamp(1.5rem,2vw,2rem);--text:clamp(1rem,1.35vw,1.25rem)}
+body{font-size:var(--text);line-height:1.4}
+#workspace-start{justify-content:flex-start;gap:0;padding-inline:3vw}
+#workspace-start button{flex:0 0 auto;min-width:150px;width:auto;padding:1rem 2.8rem 1rem 1.1rem;font-size:clamp(1rem,1.35vw,1.3rem);letter-spacing:-.04em;white-space:nowrap}
+#workspace-start button:nth-of-type(2){min-width:220px}
+button,input,select,textarea,.button,#garden button{font-size:1rem;line-height:1.25}
+h1,#garden h1,.studio-heading h1{font-size:var(--title);font-weight:600;letter-spacing:-.055em}
+h2,.studio-panel h2,.panel header h2,.room-header h2{font-size:var(--section);font-weight:600;letter-spacing:-.04em}
+h3{font-size:1.25rem;font-weight:600}
+.subtitle,.studio-heading p,.garden-heading p,#garden[data-mode=map] .garden-heading p,.archive-intro p{font-size:var(--text);line-height:1.4}
+.hint,small,.panel header small,.card small,.work-card small,.studio-panel .hint,.room-header span,.status-pill{font-size:.875rem;line-height:1.4}
+.eyebrow,.garden-kicker,.cover-heading>span,.cover-caption>span{font-size:.875rem;letter-spacing:.025em}
+.controls label,.panel form label,.studio-panel label,.studio-panel textarea,.studio-panel summary,.category-rail summary,.category-rail button,.fragment-choice span,.fragment-choice small{font-size:1rem;line-height:1.35}
+.card strong,.work-card strong{font-size:1.125rem;font-weight:600;line-height:1.2}
+#catalogues .card strong{font-size:1.125rem}#catalogues .card small{font-size:.875rem}
+#collage #boards .panel header h2{font-size:1.5rem}#boards [data-part-picker],#boards [data-selected]{font-size:1rem}
+.surf-hud button,.cutout-card .controls button{font-size:.9375rem!important}.surf-hud p,.surf-hud .eyebrow{font-size:.8125rem}
+#garden-facts,#garden-story-chapter,#garden-story>.hint,.cutout-card .hint,#garden-characters>.hint{font-size:.875rem}
+#garden-description{font-size:clamp(1.125rem,1.55vw,1.5rem);line-height:1.4}
+#garden-story h2{font-size:var(--title)}#garden-characters>h2{font-size:var(--section)}
+.statistics-controls label,.statistics-controls select,#statistics-tabs button,.stat-legend-row,#chart-selection{font-size:1rem}#statistics-note{font-size:.875rem}
+.dialogue-card h3,.dialogue-card .proposal,.dialogue-card a,.change-log p,.progress-grid p{font-size:1rem}
+/* The workshop index scrolls away before the collection reaches the left edge. */
+#collage>.category-rail{position:relative;top:auto}
+#collage>#works{margin-left:0;padding-top:1.6rem}
+#collage>#works>.category-rail{display:none}
+#collage>#works>.work-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:'collection save';gap:2rem;margin:0;align-items:start}
+#works .collection-content{grid-area:collection;min-width:0}
+#works .collection-save{grid-area:save;margin:0;border-top:0;padding:0}
+#works .collection-save>summary{font-size:1rem;cursor:pointer;border:1px solid #111;padding:.85rem 1rem;list-style-position:inside}
+#works .collection-save[open]>summary{margin-bottom:1rem}
+#works .collection-content>.toolbar{justify-content:flex-start;padding-top:0;min-height:46px}
+#works #works-title{font-size:1.75rem;font-weight:600;letter-spacing:-.04em;margin:0}
+#works .work-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.5rem}
+#works .work-card img,#works .work-card .model-tile{height:clamp(200px,25vw,360px)}
+@media(max-width:1000px){#workspace-start button{min-width:130px;padding-right:2.3rem}#workspace-start button:nth-of-type(2){min-width:200px}#collage>#works>.work-layout{grid-template-columns:minmax(0,1fr) 240px;gap:1.5rem}#works .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#workspace-start{padding-inline:1rem;overflow-x:auto}#workspace-start button{flex:0 0 auto;font-size:1rem;min-width:120px;min-height:62px}#workspace-start button:nth-of-type(2){min-width:190px}#collage>#works>.work-layout{grid-template-columns:1fr;grid-template-areas:'collection' 'save'}#works .work-card img{height:220px}.cover-heading>span,.cover-caption>span{font-size:.75rem}.category-rail summary{font-size:.875rem}#garden[data-mode=map] h1{font-size:2rem}.surf-hud strong{font-size:1.25rem}}
+
+.component-exchange p{font-size:.875rem;line-height:1.4}.component-exchange select,.component-exchange input:not([type=checkbox]),.component-exchange textarea{width:100%;font-size:1rem;min-width:0}.component-exchange label{display:block;margin:.6rem 0}.component-exchange .controls{flex-wrap:wrap}#exchange-log{max-height:180px;overflow:auto;border-top:1px solid #999}.museum-tracking{max-height:calc(100svh - 180px);overflow-y:auto}
+/* Direct manipulation lives inside the room; the side column is reserved for agents. */
+#assembly .museum-hud,#assembly .museum-footer,#assembly .museum-tools{display:none!important}
+#assembly #saved-model{width:calc(100% - 340px);right:340px}
+#assembly .assembly-agents{position:absolute;right:0;top:0;bottom:0;width:340px;box-sizing:border-box;padding:1.4rem;background:#fff;color:#1b1d19;overflow:auto;border-left:1px solid #aaa;z-index:5}
+#assembly .assembly-agents h2{font-size:1.4rem;line-height:1.1;margin:0 0 .8rem}
+#assembly .assembly-agents h3{font-size:1.05rem;margin:1.2rem 0 .5rem}
+#assembly .assembly-agents p,#assembly .assembly-agents label{font-size:.9rem;line-height:1.45}
+#assembly .assembly-agents :is(textarea,select){width:100%;box-sizing:border-box;background:#fafaf7;color:#222;font:inherit;padding:.6rem;border:1px solid #aaa;resize:vertical}
+#assembly .assembly-agents article{border-top:1px solid #aaa;margin-top:1rem}
+#assembly .agent-voice{font-size:.9rem;line-height:1.5;margin:.7rem 0;white-space:pre-wrap}
+#assembly .agent-voice a{display:block;color:#286861}
+#assembly .scene-actions{position:absolute;left:1rem;right:calc(340px + 1rem);top:1rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:start;z-index:4;pointer-events:none;color:#15201a}
+#assembly .scene-actions button{font-size:.85rem;min-height:36px;padding:.45rem .65rem;background:#fffffff2;border:1px solid #8b9288;color:#18261b;pointer-events:auto}
+#assembly .scene-actions button[aria-pressed=true]{background:#233d35;color:white}
+#assembly .scene-modes{display:flex;gap:2px}
+#assembly .scene-actions p{width:100%;margin:0;font-size:.9rem;background:#ffffffdb;padding:.4rem .7rem;box-sizing:border-box;max-width:600px}
+#assembly .scene-actions #scene-message:empty{display:none}
+#assembly .scene-bin{position:absolute;left:2rem;bottom:1.5rem;width:230px;padding:1.5rem;text-align:center;border:2px dashed #8e4d43;color:#5a2922;background:#ffffffd9;pointer-events:none;z-index:4}
+#assembly .scene-bin.active{background:#843f35;color:white;border-color:white}
+#assembly .scene-tracking{position:absolute;bottom:1rem;right:calc(340px + 1rem);width:230px;z-index:6;background:#fffffff2;color:#222;padding:.7rem;max-height:50vh;overflow:auto}
+#assembly .scene-tracking:not([open]){display:none}
+#assembly .scene-tracking summary{display:none}
+#assembly .scene-tracking .hand-feed video{max-height:110px}
+.hand-scene-cursor{position:fixed;width:25px;height:25px;border:3px solid #156b62;border-radius:50%;background:#adf7de66;transform:translate(-50%,-50%);pointer-events:none;z-index:20}
+@media(max-width:750px){#assembly #saved-model{width:100%;right:0;height:62%}#assembly .assembly-agents{top:62%;width:100%;border-top:1px solid #aaa;padding:1rem}#assembly .scene-actions{right:1rem;gap:.2rem}#assembly .scene-actions button{font-size:.75rem;padding:.3rem .4rem}#assembly .scene-bin{bottom:40%;left:1rem;padding:.7rem;width:180px}#assembly .scene-tracking{right:1rem;bottom:40%;width:180px}}
+body:has(#assembly:not([hidden])) #workspace-start{display:none!important} #assembly .scene-actions{max-height:38vh;overflow:auto;pointer-events:auto}
+/* Point-and-click encounters float over the scene without replacing it. */
+dialog.scene-popup{position:fixed;inset:7vh auto auto 8vw;margin:0;width:min(650px,84vw);max-width:84vw;max-height:82vh;border:1px solid #333;border-radius:0;padding:0;background:#fffef9;color:#24251f;box-shadow:9px 11px 0 #1f2d2230;overflow:auto;z-index:50}
+dialog.scene-popup::backdrop{background:#1b241320}
+dialog.scene-popup>header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1rem;border-bottom:1px solid #333;background:#f3e6b9;z-index:1}
+dialog.scene-popup>header strong{font-size:1rem;line-height:1.3}
+dialog.scene-popup>header button{font-size:.9rem;padding:.4rem .65rem;background:#fff;color:#222;border:1px solid #555}
+dialog.scene-popup>.object-encounter{padding:1.2rem;font-size:1rem;line-height:1.5}
+dialog.scene-popup .object-encounter button{font-size:1rem;margin:.4rem .5rem .4rem 0}
+dialog.scene-popup #garden-immersive-card{position:static;inset:auto;width:auto;max-height:none;display:block;margin:0;padding:1.2rem;border:0;border-radius:0;background:white;overflow:visible;color:#24251f}
+dialog.scene-popup #garden-immersive-card h3{font-size:1.5rem;margin:.3rem 0 .7rem}
+dialog.scene-popup #garden-immersive-card p{font-size:1rem;line-height:1.5}
+dialog.scene-popup #garden-immersive-card .garden-material img{width:85px;height:100px}
+dialog.scene-popup #garden-immersive-card .garden-material :is(strong,small,button,a){font-size:.9rem!important}
+#garden .garden-immersive-hud{padding:1rem;align-items:start;background:linear-gradient(#ffffffe0,transparent)}
+#garden .garden-immersive-hud h2{font-size:clamp(1.1rem,2vw,1.6rem)!important;line-height:1.15;max-width:48ch;margin:.4rem 0}
+#garden .garden-immersive-hud p{font-size:.85rem;max-width:70ch;margin:.4rem 0}
+#garden #garden-immersive-status{max-width:44ch;font-size:.8rem;padding:.6rem;right:1rem;bottom:1rem;border-radius:0}
+#boards{display:flex;gap:1.5rem}#boards>.panel{flex:1;min-width:0}
+@media(max-width:850px){#boards{flex-direction:column}dialog.scene-popup{inset:4vh auto auto 4vw;width:92vw;max-width:92vw;max-height:90vh}}

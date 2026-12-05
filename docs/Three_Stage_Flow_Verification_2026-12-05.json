@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "duration": 360,
+  "actions": {
+    "1": 19,
+    "2": 17,
+    "3": 20
+  },
+  "source_data_hashes_verified": 182,
+  "production_saved_works": 55,
+  "isolated_run": "378e46aa6d1548e99fc55c4dfeb007a9"
+}

@@ -1,0 +1,73 @@
+/* A fixed opening image; the folder content scrolls over it. */
+#project-cover{position:sticky;top:0;z-index:0;height:100svh;min-height:580px;max-height:none;margin-bottom:-17svh}
+#workspace-start{z-index:8;margin-top:-68px}
+main{z-index:1;min-height:100svh;box-shadow:0 -1px 0 #00000018}
+.cover-caption{bottom:27svh}
+#garden>.category-rail{display:none}
+#garden-world-map,#garden-scene{margin-left:0}
+#garden .garden-heading{margin-bottom:1.5rem}
+#garden-world-map.surf-gallery{perspective:1100px;perspective-origin:50% 45%;height:clamp(600px,76svh,900px);min-height:0;margin-top:0;border:0;background:radial-gradient(ellipse,#f1f0e9,transparent 66%);overflow:hidden;position:relative;touch-action:pan-y;transform-style:preserve-3d}
+#garden-world-map::before{display:none}
+#garden .surf-card{position:absolute;left:50%;top:45%;width:clamp(165px,19vw,285px);padding:0;background:transparent!important;border:0!important;transform-origin:center;will-change:transform;min-height:0;text-align:left;backface-visibility:hidden;cursor:grab}
+.surf-card img{width:100%;height:clamp(240px,30vw,420px);object-fit:contain;display:block;user-select:none;background:#f2f1eb;box-shadow:0 12px 25px #13100d20}
+.surf-card span{display:block;font-size:.625rem;font-family:Arial,sans-serif;letter-spacing:.02em;padding:.7rem 0;line-height:1.2}
+#garden .surf-card:hover img{box-shadow:0 18px 35px #13100d35}#garden .surf-card:active{cursor:grabbing}.surf-card[data-active=true] img{outline:1px solid #2c2c2540;outline-offset:8px}
+.surf-hud{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:end;gap:1rem;z-index:150;background:linear-gradient(transparent,#ffffffed 30%);padding:3.5rem 1rem .7rem;pointer-events:none}
+.surf-hud .controls{pointer-events:auto}.surf-hud .eyebrow{margin-bottom:.5rem}.surf-hud strong{font-size:1.4rem;letter-spacing:-.04em;font-weight:500}.surf-hud p{font-size:.625rem;letter-spacing:.025em;color:#777}.surf-hud button{font-size:.75rem!important}
+#garden-world-map.is-index{height:auto;min-height:0;perspective:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.6rem 1rem;padding:0 0 8rem;overflow:visible}
+#garden .is-index .surf-card{position:static;transform:none!important;visibility:visible!important;opacity:1!important;width:100%;backface-visibility:visible;z-index:auto!important}
+.is-index .surf-card img{height:200px}.is-index .surf-hud{padding-top:1rem;bottom:0}.is-index .surf-card[data-active=true] img{outline:none}
+.garden-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:start;margin:2rem 0 4rem}
+.garden-editorial>.garden-image-surround{position:sticky;top:96px;background:none;padding:0}
+.garden-editorial #garden-artwork{width:100%;max-height:none}.garden-editorial #garden-image{max-height:75svh;object-fit:contain;width:100%}
+.garden-editorial #garden-artwork{width:min(100%,calc(75svh * var(--ratio)))}
+#garden-story h2{font-size:clamp(2rem,4.2vw,4rem);font-weight:700;letter-spacing:-.06em;line-height:1.02;text-transform:uppercase;max-width:19ch}
+#garden-story-chapter{background:#ece5f3;color:#71568e;display:inline-block;font-family:monospace;padding:.4rem .65rem;margin-bottom:1.5rem;font-size:.75rem}
+#garden-description{font-size:clamp(1rem,1.45vw,1.35rem);line-height:1.5;max-width:48ch;margin:2rem 0}
+#garden-facts{display:grid;grid-template-columns:75px 1fr;gap:.6rem 1rem;font-size:.75rem;line-height:1.4;margin:1.5rem 0 2rem;padding-top:1rem;border-top:1px solid #151513}
+#garden-facts dt{font-weight:600}#garden-facts dd{margin:0;color:#666}
+#garden-story>.hint{font-size:.6875rem;color:#777;line-height:1.5}
+#garden-story #garden-encounter{margin-top:2rem;scroll-margin-top:100px}
+#garden-characters{border-top:1px solid #111;padding:2rem 0 1rem;clear:both}#garden-characters>h2{font-size:clamp(2rem,3vw,3rem);font-weight:600;letter-spacing:-.05em}#garden-characters>.hint{font-size:.8125rem;max-width:80ch}
+#garden-cutout-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 2rem;margin:3rem 0}
+.cutout-card{min-width:0;align-self:start}.cutout-card:nth-child(3n+2){margin-top:5rem}.cutout-card:nth-child(3n){margin-top:2rem}
+#garden .cutout-figure{background:radial-gradient(ellipse,#eeede3,transparent 70%);border:0;padding:0;width:100%;height:clamp(220px,28vw,430px);display:grid;place-items:center}
+.cutout-figure img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 12px #00000018)}
+.cutout-card h3{font-size:1.125rem;font-weight:500;border-top:1px solid #111;padding-top:.8rem;letter-spacing:-.035em}.cutout-card .hint{font-size:.6875rem}.cutout-card .controls{justify-content:space-between}.cutout-card .controls button{font-size:.75rem!important}
+.garden-walk-pad,.museum-locomotion>[data-museum-walk]{display:none!important}
+#garden-immersive .garden-immersive-hud{background:linear-gradient(#f5f2e8ed,transparent);color:#171713;z-index:3}
+#garden-immersive-view .immersive-point{z-index:2}
+#garden-immersive-status{z-index:3}#garden-xr-control{left:1.5rem;z-index:3}.garden-immersive-hud p{max-width:48ch}
+#garden-immersive-card{z-index:4}
+@media(max-width:850px){#project-cover{height:100svh;margin-bottom:-15svh}#workspace-start{margin-top:-62px}.cover-caption{bottom:26svh}#garden-world-map.surf-gallery{height:72svh;min-height:570px}#garden-world-map.is-index{height:auto;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr))}.garden-editorial{gap:2rem}.garden-editorial #garden-image{max-height:66svh}.garden-editorial #garden-artwork{width:min(100%,calc(66svh * var(--ratio)))}#garden-story h2{font-size:2rem}#garden-cutout-list{gap:2rem 1rem}.surf-hud strong{font-size:1.15rem}.surf-hud .controls{gap:.3rem}}
+@media(max-width:600px){.garden-editorial{grid-template-columns:1fr;gap:1.5rem}.garden-editorial>.garden-image-surround{position:static}#garden-story h2{font-size:2.4rem}#garden-description{font-size:1.1rem;margin:1.5rem 0}.surf-hud{flex-direction:column;align-items:start;padding:.9rem 0}.surf-hud .controls{width:100%}.surf-hud .controls button{flex:1;font-size:.6875rem!important;padding:.5rem!important}#garden-world-map.surf-gallery{height:680px;min-height:0}.surf-card img{height:300px}#garden .surf-card{width:210px;top:39%}.surf-hud strong{font-size:1.25rem}.surf-hud p{font-size:.5625rem}.surf-hud .eyebrow{font-size:.625rem}.is-index .surf-card img{height:150px}#garden-world-map.is-index{grid-template-columns:repeat(2,minmax(0,1fr));height:auto;padding-bottom:10rem}.is-index .surf-hud{position:absolute}#garden-cutout-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem}.cutout-card:nth-child(n){margin-top:0}#garden .cutout-figure{height:260px}.cutout-card h3{font-size:1rem}.cutout-card .controls{justify-content:start}#garden-immersive-card{max-height:35svh;bottom:5rem}.cover-caption{bottom:25svh}}
+@media(prefers-reduced-motion:reduce){.surf-card{will-change:auto}}
+
+#garden[data-mode=map] .garden-heading{padding-bottom:1rem;margin-bottom:.7rem;align-items:end}#garden[data-mode=map] h1{font-size:clamp(2rem,3.4vw,3rem);line-height:1;white-space:normal;margin-bottom:.7rem}#garden[data-mode=map] h1 br{display:none}#garden[data-mode=map] .garden-kicker{margin-bottom:.7rem}#garden[data-mode=map] .garden-heading p{font-size:.875rem;margin-top:.4rem}#garden[data-mode=map] #garden-world-map.surf-gallery{height:calc(100svh - 270px);min-height:470px}#garden[data-mode=map] #garden-world-map.is-index{height:auto;min-height:0}
+@media(max-width:600px){#garden[data-mode=map] .garden-heading p{display:none}#garden[data-mode=map] .garden-actions{margin-top:1rem}#garden[data-mode=map] h1{font-size:2rem}#garden[data-mode=map] #garden-world-map.surf-gallery{height:610px;min-height:0}#garden[data-mode=map] #garden-world-map.is-index{height:auto}}
+
+.surf-gallery:not(.is-index) .surf-card span{display:none}.surf-hud>div:first-child{min-width:0;max-width:65%}@media(max-width:600px){.surf-hud>div:first-child{max-width:100%}}
+.mask-editor{width:min(900px,96vw);max-height:94svh;background:#fff;padding:1.5rem;border:1px solid}.mask-editor::backdrop{background:#0009}.mask-editor canvas{display:block;max-width:100%;max-height:65svh;width:auto;height:auto;margin:1rem auto;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#e9e9e9 0% 25%,#fff 0% 50%) 0/20px 20px}.mask-editor .controls{flex-wrap:wrap}.mask-editor input{max-width:120px}
+.cutout-figure img{width:100%;height:100%;min-height:0;object-fit:contain}.cutout-figure{overflow:hidden}.cutout-card .controls{flex-wrap:wrap;gap:.5rem}
+
+.cutout-figure img{max-height:var(--figure-size,100%)}
+
+/* Full source images, individual proportions, no translucent overlapping cards. */
+#garden-world-map.surf-gallery{perspective:none;transform-style:flat;background:white}
+#garden .surf-card{top:calc((100% - 165px)/2);backface-visibility:visible;min-width:0}
+#garden .surf-card img{width:100%;height:100%;object-fit:contain;background:none;box-shadow:none;opacity:1;filter:none}
+#garden .surf-card:hover img{box-shadow:none}#garden .surf-card[data-active=true] img{outline:none}
+.surf-hud{background:white;padding:1rem 0 .5rem;min-height:145px;align-items:center}
+#garden-world-map.is-index{display:block;columns:3;column-gap:2rem;padding-bottom:11rem}
+#garden .is-index .surf-card{display:block;break-inside:avoid;width:100%!important;height:auto!important;margin:0 0 2rem}
+#garden .is-index .surf-card img{width:100%;height:auto;max-height:none}
+#garden .is-index .surf-card span{display:block;font-size:1rem}
+@media(max-width:850px){#garden-world-map.is-index{columns:2}}
+@media(max-width:500px){#garden-world-map.is-index{columns:1}.surf-hud{min-height:170px}#garden .surf-card{top:calc((100% - 180px)/2)}}
+
+#garden[data-mode=map] #garden-world-map.surf-gallery:not(.is-index){height:calc(100svh - 180px);min-height:620px}
+
+/* Spatial Surf restored with opaque original-resolution images. */
+#garden-world-map.surf-gallery:not(.is-index){perspective:1400px;perspective-origin:50% 42%;transform-style:preserve-3d}
+#garden .surf-card{top:calc((100% - 165px)/2);transform-style:preserve-3d;backface-visibility:hidden}
+#garden .surf-card img{image-rendering:auto;opacity:1;filter:none}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "A",
+    "role": "Buddhist gesture",
+    "model": "sculpture-agent-a:latest",
+    "base": "qwen2.5:3b"
+  },
+  {
+    "id": "B",
+    "role": "Western silhouette",
+    "model": "sculpture-agent-b:latest",
+    "base": "qwen2.5:3b"
+  },
+  {
+    "id": "C",
+    "role": "Spatial curator",
+    "model": "sculpture-agent-c:latest",
+    "base": "qwen2.5:3b"
+  },
+  {
+    "id": "D",
+    "role": "Material observer",
+    "model": "sculpture-agent-d:latest",
+    "base": "qwen2.5:3b"
+  },
+  {
+    "id": "E",
+    "role": "Composition critic",
+    "model": "sculpture-agent-e:latest",
+    "base": "qwen2.5:3b"
+  },
+  {
+    "id": "F",
+    "role": "Conservator",
+    "model": "sculpture-agent-f:latest",
+    "base": "qwen2.5:3b"
+  }
+]

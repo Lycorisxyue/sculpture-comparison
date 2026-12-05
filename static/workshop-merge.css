@@ -1,0 +1,12 @@
+#garden>#database,#collage>#works{clear:both;border-top:1px solid #111;margin-top:5rem;padding-top:3rem;scroll-margin-top:95px}
+#garden>#database>.archive-intro h2,#works-title{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;letter-spacing:-.055em}
+#collage>#works>.category-rail{display:none}#collage>#works>.work-layout{margin-left:0}
+#fragment-help{margin-left:242px;max-width:75ch}#boards [data-thickness]{width:80px;padding:.5rem;border:1px solid #999;font-size:1rem;background:white}
+#boards [data-selected]{display:block;flex:1 1 100%;font-size:.875rem;line-height:1.4;overflow-wrap:anywhere;min-height:1.4em}
+#boards .piece[aria-pressed=true]{outline:2px solid #111}#preview-board{font-size:1rem}
+.live-view,#works,#database{scroll-margin-top:100px}
+@media(max-width:1200px){#fragment-help{margin-left:204px}}
+@media(max-width:850px){#fragment-help{margin-left:0}#garden>#database,#collage>#works{margin-top:3rem;padding-top:2rem}}
+
+#boards [data-selected]{display:none}#boards .part-picker{flex:1 1 100%;display:flex;align-items:center;gap:.5rem}#boards [data-part-picker]{min-width:0;max-width:100%;flex:1;font-size:.875rem;padding:.6rem}
+#collage>#works{margin-left:242px}@media(max-width:1200px){#collage>#works{margin-left:204px}}@media(max-width:850px){#collage>#works{margin-left:0}}
