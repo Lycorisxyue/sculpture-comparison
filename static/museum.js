@@ -17,21 +17,23 @@ export function museum(view, select, move, selected){
   camera.rotation.order="YXZ";
   const architecture=new THREE.Group();scene.add(architecture);
   const wallMaterial=new THREE.MeshStandardMaterial({color:0x171014,emissive:0x3b080e,emissiveIntensity:.12,roughness:.95});
-  for(const [size,pos] of [[[36,.12,36],[0,-1.08,-6]],[[36,8,.15],[0,2.9,-15]],[[.15,8,36],[-12,2.9,-6]],[[.15,8,36],[12,2.9,-6]]]){
-    const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),wallMaterial);mesh.position.set(...pos);architecture.add(mesh);
-  }
+  // Inward-facing walls retain the room while keeping the open front clear.
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(1,.12,1),wallMaterial);architecture.add(floor);
+  const walls=[0,1,2].map(()=>new THREE.Mesh(new THREE.PlaneGeometry(1,1),wallMaterial));
+  walls[1].rotation.y=Math.PI/2;walls[2].rotation.y=-Math.PI/2;architecture.add(...walls);
+  let overviewActive=true,designActive=false,displayBounds={minX:-20,maxX:20,minZ:-26,maxZ:14};
   // Fixed room-sized box: scan lines live on its six faces, never on the screen.
-  const scanMaterial=new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,uniforms:{time:{value:0},pulse:{value:new THREE.Vector3(0,0,0)},hitTime:{value:-100}},vertexShader:`varying vec3 world;void main(){world=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,fragmentShader:`varying vec3 world;uniform float time;uniform vec3 pulse;uniform float hitTime;void main(){vec3 q=world*.8;vec3 edge=abs(fract(q-.5)-.5)/max(fwidth(q),vec3(.001));float grid=1.-min(min(edge.x,edge.y),edge.z);grid=clamp(grid,0.,1.);float scan=exp(-pow((world.z+15.-mod(time*2.,30.))*.8,2.));float ring=exp(-pow((distance(world,pulse)-(time-hitTime)*4.)*3.,2.))*exp(-max(0.,time-hitTime)*.7);vec3 color=mix(vec3(.24,.035,.07),vec3(1.,.13,.24),max(scan,ring));gl_FragColor=vec4(color,grid*(.22+.7*scan)+ring*.5);}`});
+  const scanMaterial=new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,uniforms:{time:{value:0},pulse:{value:new THREE.Vector3(0,0,0)},hitTime:{value:-100},sweepMin:{value:-26},sweepDepth:{value:40}},vertexShader:`varying vec3 world;void main(){world=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,fragmentShader:`varying vec3 world;uniform float time;uniform vec3 pulse;uniform float hitTime;uniform float sweepMin;uniform float sweepDepth;void main(){vec3 q=world*.8;vec3 edge=abs(fract(q-.5)-.5)/max(fwidth(q),vec3(.001));float grid=1.-min(min(edge.x,edge.y),edge.z);grid=clamp(grid,0.,1.);float scan=exp(-pow((world.z-sweepMin-mod(time*2.,sweepDepth))*.8,2.));float ring=exp(-pow((distance(world,pulse)-(time-hitTime)*4.)*3.,2.))*exp(-max(0.,time-hitTime)*.7);vec3 color=mix(vec3(.24,.035,.07),vec3(1.,.13,.24),max(scan,ring));gl_FragColor=vec4(color,grid*(.22+.7*scan)+ring*.5);}`});
   const scanBox=new THREE.Mesh(new THREE.BoxGeometry(23.6,7.8,29.6),scanMaterial);scanBox.position.set(0,2.9,-.2);scene.add(scanBox);canvas.dataset.scanSpace='world-box';
   const scanRay=new THREE.Raycaster();
   canvas.addEventListener('pointerdown',event=>{const b=canvas.getBoundingClientRect();scanRay.setFromCamera(new THREE.Vector2((event.clientX-b.left)/b.width*2-1,1-(event.clientY-b.top)/b.height*2),camera);const hit=scanRay.intersectObject(scanBox)[0];if(hit){scanMaterial.uniforms.pulse.value.copy(hit.point);scanMaterial.uniforms.hitTime.value=scanMaterial.uniforms.time.value;}});
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let lastScan=0;function animateScan(now){requestAnimationFrame(animateScan);if(now-lastScan<50)return;lastScan=now;if(document.querySelector('dialog[open]')||page.hidden||!scanBox.visible)return;scanMaterial.uniforms.time.value=reduced?0:now/1000;canvas.dataset.scanBoxRotation=scanBox.rotation.toArray().slice(0,3).join(',');render();}requestAnimationFrame(animateScan);
   const grid=new THREE.GridHelper(36,36,0x621b28,0x25131b);grid.position.set(0,-1,-6);architecture.add(grid);
-  addEventListener('museum-design-mode',e=>{architecture.visible=!e.detail;scanBox.visible=!e.detail;});
+  addEventListener('museum-design-mode',e=>{designActive=!!e.detail;architecture.visible=!designActive;scanBox.visible=!designActive;});
   addEventListener('museum-design-overview',()=>{camera.position.set(28,27,30);camera.lookAt(0,1,-8);yaw=camera.rotation.y;pitch=camera.rotation.x;head(0,0);});
   function pose(){canvas.dataset.cameraX=camera.position.x.toFixed(3);canvas.dataset.cameraZ=camera.position.z.toFixed(3);$("museum-position").textContent=`Position: ${camera.position.x.toFixed(1)}, ${camera.position.z.toFixed(1)}`;}
-  function step(x,z,amount){direction.set(x,0,z).normalize().applyAxisAngle(THREE.Object3D.DEFAULT_UP,yaw+headYaw);camera.position.addScaledVector(direction,amount);camera.position.x=clamp(camera.position.x,-11.5,11.5);camera.position.z=clamp(camera.position.z,-14.5,11.5);pose();render();}
+  function step(x,z,amount){direction.set(x,0,z).normalize().applyAxisAngle(THREE.Object3D.DEFAULT_UP,yaw+headYaw);camera.position.addScaledVector(direction,amount);camera.position.x=clamp(camera.position.x,displayBounds.minX,displayBounds.maxX);camera.position.z=clamp(camera.position.z,displayBounds.minZ,displayBounds.maxZ);pose();render();}
   for(const button of document.querySelectorAll('[data-museum-walk]'))button.onclick=()=>{const [x,z]={forward:[0,-1],back:[0,1],left:[-1,0],right:[1,0]}[button.dataset.museumWalk];step(x,z,.5);};
   function orient(){
     camera.rotation.set(clamp(pitch+headPitch,-1.45,1.45),yaw+headYaw,0);
@@ -43,8 +45,13 @@ export function museum(view, select, move, selected){
     orient();
   }
   function focus(target){
-    const anchor=target?.position ?? new THREE.Vector3();
-    camera.position.copy(anchor).add(new THREE.Vector3(.18,.18,4.6));
+    overviewActive=false;scanBox.visible=!designActive;
+    const bounds=target?new THREE.Box3().setFromObject(target):new THREE.Box3();
+    const anchor=bounds.isEmpty()?new THREE.Vector3():bounds.getCenter(new THREE.Vector3()),size=bounds.isEmpty()?new THREE.Vector3(1.8,1.8,1.8):bounds.getSize(new THREE.Vector3());
+    camera.fov=39;camera.updateProjectionMatrix();
+    const distance=Math.max(3,Math.max(size.x/Math.max(.2,camera.aspect),size.y)*.7/Math.tan(THREE.MathUtils.degToRad(camera.fov/2))+size.z/2);
+    camera.position.copy(anchor).add(new THREE.Vector3(.12,size.y*.12,distance));
+    canvas.dataset.galleryOverview='false';
     camera.lookAt(anchor);
     yaw=camera.rotation.y;pitch=camera.rotation.x;
     head(0,0);
@@ -53,17 +60,33 @@ export function museum(view, select, move, selected){
     const bounds=new THREE.Box3().setFromObject(group);
     if(bounds.isEmpty()){focus(null);return;}
     const centre=bounds.getCenter(new THREE.Vector3()), size=bounds.getSize(new THREE.Vector3());
-    const halfHeight=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-    const distance=Math.max(4.6,Math.max(size.x/camera.aspect,size.y)*.62/halfHeight);
-    camera.position.set(centre.x,centre.y+size.z*.42+.3,bounds.max.z+distance);
-    camera.lookAt(centre);
+    const width=Math.max(40,size.x+12),depth=Math.max(40,size.z+12),height=Math.max(10,size.y+5);
+    floor.scale.set(width,1,depth);floor.position.set(centre.x,-1.08,centre.z);
+    walls[0].scale.set(width,height,1);walls[0].position.set(centre.x,height/2-1,centre.z-depth/2);
+    walls[1].scale.set(depth,height,1);walls[1].position.set(centre.x-width/2,height/2-1,centre.z);
+    walls[2].scale.set(depth,height,1);walls[2].position.set(centre.x+width/2,height/2-1,centre.z);
+    scanMaterial.uniforms.sweepMin.value=centre.z-depth/2;scanMaterial.uniforms.sweepDepth.value=depth;
+    grid.scale.set(width/36,1,depth/36);grid.position.set(centre.x,-1,centre.z);
+    displayBounds={minX:centre.x-width/2,maxX:centre.x+width/2,minZ:centre.z-depth/2,maxZ:centre.z+depth/2};
+    scanBox.scale.set(width/23.6,height/7.8,depth/29.6);scanBox.position.set(centre.x,height/2-1,centre.z);
+    overviewActive=true;scanBox.visible=!designActive;
+    camera.fov=39;camera.position.copy(centre).add(new THREE.Vector3(0,1.2,1));camera.lookAt(centre);
+    const inverse=camera.quaternion.clone().invert(),tanV=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),tanH=tanV*camera.aspect;
+    let distance=8;
+    for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
+      const p=new THREE.Vector3(x,y,z).sub(centre).applyQuaternion(inverse);
+      distance=Math.max(distance,p.z+Math.max(Math.abs(p.x)/tanH,Math.abs(p.y)/tanV)*1.3);
+    }
+    camera.position.copy(centre).addScaledVector(new THREE.Vector3(0,1.2,1).normalize(),distance);
+    camera.far=Math.max(250,distance+size.length()*3);camera.updateProjectionMatrix();camera.lookAt(centre);
+    canvas.dataset.galleryWidth=width.toFixed(2);canvas.dataset.galleryDepth=depth.toFixed(2);canvas.dataset.galleryOverview='true';
     yaw=camera.rotation.y;pitch=camera.rotation.x;
     head(0,0);
   }
   async function room(){
     const key=roomMenu.value, request=++revision;canvas.dataset.environment=key;canvas.dataset.environmentReady="false";
     const status=$("museum-room-status");
-    architecture.visible=key==="white_study";
+    architecture.visible=key==="white_study"&&!designActive;scanBox.visible=!designActive;
     $("museum-source").hidden=architecture.visible;
     if(architecture.visible){scene.environment=null;scene.background=new THREE.Color(0x09090c);canvas.dataset.environmentReady="true";status.textContent="Walkable study room · drag to look, wheel to walk, right-drag to strafe.";render();return;}
     $("museum-source").href=rooms[key];

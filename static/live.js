@@ -18,9 +18,9 @@ const removedKey="sculpture-comparison-removed-exhibits";
 let removed=new Set();try{removed=new Set(JSON.parse(localStorage.getItem(removedKey)||'[]'));}catch{}
 function persistRemoved(){localStorage.setItem(removedKey,JSON.stringify([...removed]));}
 function editFields(){const object=exhibits.get(currentModel?.id)?.object;for(const id of ['x','y','z','size','depth'])$("exhibit-"+id).disabled=!object;if(!object)return;for(const axis of ['x','y','z'])$("exhibit-"+axis).value=object.position[axis].toFixed(3);$("exhibit-size").value=object.scale.x.toFixed(3);$("exhibit-depth").value=(object.scale.z/object.scale.x).toFixed(3);}
-function applyEdits(){const object=exhibits.get(currentModel?.id)?.object;if(!object)return;const values=['x','y','z','size','depth'].map(id=>Number($("exhibit-"+id).value));if(!values.every(Number.isFinite)||Math.abs(values[0])>15||values[1]<-5||values[1]>10||Math.abs(values[2])>15||values[3]<.1||values[3]>8||values[4]<.05||values[4]>8){$("exhibit-edit-status").textContent='Enter valid positions, size 0.1–8 and depth 0.05–8.';return;}object.position.set(...values.slice(0,3));object.scale.set(values[3],values[3],values[3]*values[4]);rememberPlacement(object);savedStage.bind(object);savedView.render();$("exhibit-edit-status").textContent='Placement, size and thickness saved in this browser.';return object;}
+function applyEdits(){const object=exhibits.get(currentModel?.id)?.object;if(!object)return;const values=['x','y','z','size','depth'].map(id=>Number($("exhibit-"+id).value));if(!values.every(Number.isFinite)||Math.abs(values[0])>150||values[1]<-5||values[1]>10||Math.abs(values[2])>150||values[3]<.1||values[3]>8||values[4]<.05||values[4]>8){$("exhibit-edit-status").textContent='Enter valid positions, size 0.1–8 and depth 0.05–8.';return;}object.position.set(...values.slice(0,3));object.scale.set(values[3],values[3],values[3]*values[4]);rememberPlacement(object);savedStage.bind(object);savedView.render();$("exhibit-edit-status").textContent='Placement, size and thickness saved in this browser.';return object;}
 
-const layoutKey="sculpture-comparison-gallery-layout";
+const layoutKey="sculpture-comparison-gallery-layout-spacious-v2";
 let layouts={};
 try{layouts=JSON.parse(localStorage.getItem(layoutKey)??"{}")??{};}catch{}
 
@@ -306,8 +306,7 @@ function addExhibit(model,gltf,index){
     object.rotation.set(...layout.slice(3,6));
     if(layout.length===9)object.scale.fromArray(layout,6);else object.scale.setScalar(layout[6]);
   }else{
-    const slot=[0,2.9,-2.9,5.8,-5.8][index%5];
-    object.position.set(slot,0,-3*Math.floor(index/5));
+    object.position.set(0,0,0);
   }
   exhibits.set(model.id,{object,model});
   savedView.group.add(object);
@@ -377,6 +376,13 @@ export async function showGallery(){
     button.onclick=()=>selectExhibit(model.id);
     list.prepend(button);
   }
+  // Fit a broad staggered display to the actual collection, including partial rows.
+  const entries=[...exhibits.values()],columns=Math.max(1,Math.ceil(Math.sqrt(entries.length*1.35))),rows=Math.ceil(entries.length/columns);
+  entries.forEach((entry,index)=>{if(layouts[entry.model.id])return;const row=Math.floor(index/columns),count=Math.min(columns,entries.length-row*columns),column=index%columns;
+    entry.object.position.set((column-(count-1)/2)*4.4+(row%2?.65:-.65),0,((rows-1)/2-row)*4.8-6);
+  });
+  savedView.renderer.domElement.dataset.galleryWorks=String(entries.length);
+  savedView.renderer.domElement.dataset.galleryColumns=String(columns);
   exchange.refresh();direct.refresh();
   if(exhibits.size){selectExhibit(exhibits.has(preferred)?preferred:exhibits.keys().next().value,false,true);museumView.overview();}
   else {currentModel=null;active=null;savedStage.bind(null);editFields();$("saved-title").textContent='Empty room';$("saved-status").textContent="No exhibits in this room. Restore removed exhibits or save a new sculpture.";$("saved-download").hidden=true;$("blender-stage-button").disabled=true;savedView.render();}
