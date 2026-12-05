@@ -5,6 +5,13 @@ from urllib.request import Request,build_opener,ProxyHandler
 ROOT=Path(__file__).resolve().parent
 HOME=ROOT/'runtime-settings'/'live-assembly'
 LOCK=threading.Lock();JOBS={}
+MAX_ROOM_BYTES=96*1024*1024
+
+def room_bytes(encoded):
+    raw=base64.b64decode(encoded,validate=True)
+    if len(raw)>MAX_ROOM_BYTES or raw[:8]!=b'glTF\x02\x00\x00\x00' or int.from_bytes(raw[8:12],'little')!=len(raw):
+        raise ValueError('Use a complete room GLB under 96 MiB. Saved source works remain unchanged.')
+    return raw
 def cleanup():
     for j in list(JOBS.values()):
         if j['process'].poll() is None:j['process'].terminate()
@@ -21,8 +28,7 @@ def job(key):
     return JOBS[key]
 def start(body):
     from blender_mcp import blender_executable
-    raw=base64.b64decode(body['glb'],validate=True)
-    if len(raw)>64*1024*1024 or raw[:8]!=b'glTF\x02\x00\x00\x00' or int.from_bytes(raw[8:12],'little')!=len(raw):raise ValueError('Use a complete GLB under 64 MiB.')
+    raw=room_bytes(body['glb'])
     with LOCK:
         if len(JOBS)>=3:raise ValueError('Three Blender rooms are open. Stop a room before connecting another.')
         key=uuid.uuid4().hex;folder=HOME/key;folder.mkdir(parents=True);(folder/'assembly.glb').write_bytes(raw)
@@ -36,8 +42,7 @@ def frame(body):
     with j['lock']:
         if j['process'].poll() is not None:raise ValueError('Blender stopped. Reconnect; inspect runtime-settings/live-assembly for its log.')
         if body.get('glb'):
-            raw=base64.b64decode(body['glb'],validate=True)
-            if len(raw)>64*1024*1024 or raw[:8]!=b'glTF\x02\x00\x00\x00':raise ValueError('Invalid room GLB.')
+            raw=room_bytes(body['glb'])
             j['revision']+=1;(j['folder']/('assembly-'+str(j['revision'])+'.glb')).write_bytes(raw);j['parts']=body['parts'];atomic(j['folder']/'room-parts.json',body['parts'])
         phase=float(body.get('phase',0))
         if not math.isfinite(phase):raise ValueError('Invalid camera phase.')

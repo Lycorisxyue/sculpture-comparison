@@ -268,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json(garden_backend.relief(json.loads(self.rfile.read(size))))
             if request.path.startswith('/api/studio/'):
                 import studio_backend as studio
-                if not 0<size<=(145_000_000 if request.path=='/api/studio/museum-runs' else 58_000_000) or self.headers.get_content_type()!='application/json':
+                if not 0<size<=(145_000_000 if request.path in ('/api/studio/museum-runs','/api/assembly-live/start','/api/assembly-live/frame') else 58_000_000) or self.headers.get_content_type()!='application/json':
                     raise ValueError('Use a JSON request under 58 MB.')
                 body=json.loads(self.rfile.read(size))
                 if not isinstance(body,dict): raise ValueError('Use a JSON object.')

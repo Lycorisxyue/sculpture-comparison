@@ -10,7 +10,7 @@ export function el(tag,content='',props={}){const node=document.createElement(ta
 export function bytes64(bytes){let binary='';const data=new Uint8Array(bytes);for(let i=0;i<data.length;i+=8192)binary+=String.fromCharCode(...data.subarray(i,i+8192));return btoa(binary);}
 export function readFile(file){return file?file.arrayBuffer().then(bytes64):Promise.resolve(null);}
 export function download(data,name,mime){const url=URL.createObjectURL(new Blob([data],{type:mime}));const a=el('a','',{href:url,download:name});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-export async function glb(group){return new GLTFExporter().parseAsync(group.clone(true),{binary:true,onlyVisible:true});}
+export async function glb(group,options={}){return new GLTFExporter().parseAsync(group.clone(true),{binary:true,onlyVisible:true,...options});}
 export function viewer(host,whiteRoom=false){
  const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.NeutralToneMapping;host.replaceChildren(renderer.domElement);
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0a10);
